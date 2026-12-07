@@ -73,3 +73,33 @@ Here is the already-seeded demo chain in [seed.py](file:///e:/PROJECT/yaminii/Tr
 - **Downstream Partners (`DISTRIBUTOR`, `SUPPLIER`, `DEALER`, `RETAILER`):** Sign in as each Manufacturer (or upstream partner) and add them in [`PartnersPage`](file:///e:/PROJECT/yaminii/True-Trace/TrueTrace/frontend/src/features/partners/PartnersPage.tsx#L33-L61) (`/manufacturer/partners` or `/custody/partners`), or invite Retailers via `/onboarding`. *(Note: Dealers create invite links rather than using Add Partner directly.)*
 
 If you'd like me to add these 3 chains directly into [seed.py](file:///e:/PROJECT/yaminii/True-Trace/TrueTrace/backend/scripts/seed.py) (or a separate script) and seed your database with them, just let me know!
+
+
+Ran inspect existing DB companies and users
+Ran inspect Appolo Medicines members, partners, and products
+Analyzed PartnersPage.tsx:L121-260
+Analyzed PartnersPage.tsx:L420-560
+Analyzed partners.py:L1-160
+Analyzed partners.py:L161-320
+
+Your company **Appolo Medicines pvt ltd** is already in the database (`COMPANY_ADMIN`: `manufacturer@appolo.com`, `+919012345678`, currently `0` partners).
+
+Here is a ready-to-use downstream partner list for **Appolo Medicines pvt ltd** formatted for **Partners (`/manufacturer/partners`) → Add Partner** in [`PartnersPage`](file:///e:/PROJECT/yaminii/True-Trace/TrueTrace/frontend/src/features/partners/PartnersPage.tsx#L430-L501). Every GSTIN and E.164 phone passes [security.py](file:///e:/PROJECT/yaminii/True-Trace/TrueTrace/backend/src/productensure/core/security.py#L21-L22) validation and doesn't collide with existing records in your database:
+
+| Partner Tier | Partner Business Name | GSTIN | City | State | Contact Email | Contact Phone (E.164) |
+|---|---|---|---|---|---|---|
+| `Distributor` (`DISTRIBUTOR`) | Appolo South Pharma Distributors | `36AABCA4101B1Z2` | Hyderabad | Telangana | `dist1@appolomedicines.example` | `+919844010001` |
+| `Distributor` (`DISTRIBUTOR`) | Appolo West MedLogistics | `27AABCA4102B1Z9` | Mumbai | Maharashtra | `dist2@appolomedicines.example` | `+919844010002` |
+| `Supplier` (`SUPPLIER`) | Deccan Healthcare Suppliers | `36AABCD4103C1Z7` | Warangal | Telangana | `sup1@appolomedicines.example` | `+919844010003` |
+| `Supplier` (`SUPPLIER`) | Sahyadri Pharma Bulk Suppliers | `27AABCS4104C1Z5` | Pune | Maharashtra | `sup2@appolomedicines.example` | `+919844010004` |
+| `Dealer` (`DEALER`) | Telangana MedCare Dealers | `36AABCT4105D1Z3` | Secunderabad | Telangana | `dealer1@appolomedicines.example` | `+919844010005` |
+| `Dealer` (`DEALER`) | Konkan Medical Stockists & Dealers | `27AABCK4106D1Z1` | Thane | Maharashtra | `dealer2@appolomedicines.example` | `+919844010006` |
+| `Retailer` (`RETAILER`) | Appolo Care Pharmacy | `36AABCA4107E1Z9` | Hyderabad | Telangana | `retail1@appolomedicines.example` | `+919844010007` |
+| `Retailer` (`RETAILER`) | LifeLine Chemist & Druggist | `27AABCL4108E1Z7` | Navi Mumbai | Maharashtra | `retail2@appolomedicines.example` | `+919844010008` |
+
+### Tips for Testing With These Partners
+- **Immediate activation:** Because you are adding them as the `MANUFACTURER`, their brand links become `ACTIVE` immediately (no separate approval needed).
+- **Logging in as any partner:** Since `DEV_EXPOSE_OTP=true` is enabled in [backend/.env](file:///e:/PROJECT/yaminii/True-Trace/TrueTrace/backend/.env#L36), you can sign in immediately as any added partner on `/login` using **Mobile OTP** with their **Contact Phone** (`INVITED` users activate automatically on first OTP login per [`verify_login_otp`](file:///e:/PROJECT/yaminii/True-Trace/TrueTrace/backend/src/productensure/services/auth.py#L343-L355)), or use the dev invite URL banner to set a password.
+- **Optional self-onboarding test:** If you want to test the `/onboarding` flow for one of the Retailers instead of adding them via **Add Partner**, create an invite link under **Generate Shop Self-Onboarding Invite Link** on `/manufacturer/partners` and open it with that Retailer's details.
+
+If you'd like me to insert and link these 8 downstream partners under **Appolo Medicines pvt ltd** directly in the database so they show up immediately, just say the word!
